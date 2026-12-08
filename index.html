@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>샤몽이공인중개사사무소 | 대구 수성구 부동산</title>
+  <meta name="description" content="대구 수성구 샤몽이공인중개사사무소 - 아파트, 빌라, 원룸, 상가 매매·전세·월세">
+  <style>
+    /* 제목용 글꼴: OG 르네상스 비밀 (온글잎, fonts/OG르네상스비밀_라이선스.txt 참고). 같은 폴더의 파일만 사용, 외부 요청 없음 */
+    @font-face {
+      font-family: "OG Renaissance Secret";
+      src: url("fonts/OG_Renaissance_Secret-Rg.woff2") format("woff2");
+      font-weight: 100 900;   /* 굵기가 하나뿐이라, 억지로 굵게 만들지 않고 원래 모양 그대로 쓰게 함 */
+      font-style: normal; font-display: swap;
+    }
+    /* ===== 색상·글꼴: 숲 초록 + 민트 + 주황 + 크림 (참고: 따뜻한 서비스 소개 페이지) ===== */
+    :root {
+      --forest: #0c2e19;      /* 짙은 숲 초록: 첫 화면, 버튼, 하단 */
+      --forest-2: #164a2b;
+      --mint: #7be3d3;        /* 민트: 첫 화면 주요 버튼, 단계 꼬리표 */
+      --mint-soft: #d6f6f0;
+      --orange: #f2875a;      /* 주황: 밑줄·장식에만 (글자색으로 쓰지 않음) */
+      --cream: #f6f4e6;       /* 크림 바탕 */
+      --paper: #fffdf6;       /* 밝은 크림: 카드 */
+      --ink: #14241a;         /* 본문 글자 */
+      --muted: #55624f;       /* 보조 글자 */
+      --line: #ded9c4;
+      --font: "Inter", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+      --title: "OG Renaissance Secret", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;  /* 제목·로고: OG 르네상스 비밀 (없으면 맑은 고딕) */
+      --wrap: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0; font-family: var(--font); font-size: 16px; line-height: 1.6;
+      color: var(--ink); background: var(--cream);
+      word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--forest-2); }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+
+    /* ===== 상단 메뉴: 짙은 초록 띠 ===== */
+    header { position: sticky; top: 0; z-index: 10; background: var(--forest); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 12px; }
+    .logo { color: var(--cream); font-family: var(--title); font-size: 22px; font-weight: 700; text-decoration: none; }
+    nav { display: flex; gap: 4px; }
+    nav a {
+      color: var(--cream); text-decoration: none; font-size: 14px;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid transparent;
+    }
+    nav a:hover { border-color: rgba(246,244,230,0.5); }
+
+    /* ===== 첫 화면: 짙은 초록 바탕에 큰 명조 제목 ===== */
+    #hero { background: var(--forest); color: var(--cream); text-align: center; padding: 104px 0 112px; position: relative; overflow: hidden; }
+    /* 첫 화면 뒤 유리구슬 애니메이션 (직접 그린 그림, 외부 코드 없음) */
+    #hero-ball { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+    #hero .wrap { position: relative; }
+    .hero-area {
+      display: inline-block; margin: 0 0 18px; font-size: 14px; font-weight: 600;
+      color: var(--forest); background: var(--mint); border-radius: 999px; padding: 3px 12px;
+    }
+    #hero h1 {
+      margin: 0 0 18px; font-family: var(--title); font-weight: 700;
+      font-size: clamp(26px, 7.4vw, 92px); line-height: 1.1; white-space: nowrap; letter-spacing: -0.03em; color: var(--cream);
+    }
+    .hero-copy { margin: 0 auto 32px; font-size: 18px; max-width: 30em; color: #dfe7da; }
+    #hero-call { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+
+    /* 알약 버튼 */
+    .call-btn, .pill-ghost, .map-btn, .bar-call, .bar-sms {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 24px; border-radius: 999px;
+      font-size: 16px; font-weight: 600; text-decoration: none;
+      transition: transform 0.1s ease;
+    }
+    .call-btn, .bar-call { background: var(--mint); color: var(--forest); }
+    .call-btn:hover, .bar-call:hover { background: #95ecdf; }
+    .pill-ghost { border: 1px solid rgba(246,244,230,0.6); color: var(--cream); }
+    .pill-ghost:hover { background: rgba(246,244,230,0.1); }
+    .call-btn:active, .pill-ghost:active, .map-btn:active, .bar-call:active, .bar-sms:active,
+    .filter-btn:active { transform: scale(0.97); }
+    .call-btn.is-pending { background: rgba(246,244,230,0.12); color: #b9c4b5; cursor: default; }
+    .call-btn.is-pending:active { transform: none; }
+
+    /* ===== 첫 화면 아래 한 줄 안내 ===== */
+    .trust { background: var(--cream); border-bottom: 1px solid var(--line); }
+    .trust-list {
+      list-style: none; margin: 0 auto; padding: 22px 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px 0;
+    }
+    .trust-list li { padding: 0 18px; border-left: 2px solid var(--orange); display: flex; flex-direction: column; }
+    .trust-list strong { font-size: 15px; color: var(--forest); }
+    .trust-list span { font-size: 13px; color: var(--muted); }
+
+    /* ===== 구역 공통 ===== */
+    section { padding: 72px 0; }
+    h2 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 38px); line-height: 1.2; font-weight: 500; color: var(--forest); letter-spacing: -0.02em; }
+    .placeholder { color: var(--muted); background: var(--paper); border-radius: 14px; padding: 28px; text-align: center; margin: 0; }
+    .pending { color: var(--muted); }
+
+    /* ===== 매물 ===== */
+    #listings { text-align: left; }
+    .listing-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .listing-count { margin: 0 0 18px; color: var(--muted); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+    .filter-row:last-child { margin-bottom: 32px; }
+    .filter-btn {
+      font: inherit; font-size: 14px; cursor: pointer; min-height: 40px; padding: 0 16px;
+      border-radius: 999px; border: 1px solid var(--forest); background: transparent; color: var(--forest);
+      transition: transform 0.1s ease;
+    }
+    .filter-btn[aria-pressed="true"] { background: var(--forest); color: var(--cream); }
+
+    #listing-grid { display: grid; gap: 32px 24px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    #listing-grid .placeholder { grid-column: 1 / -1; }
+    .flyer {                                   /* 카드: 상자 없이, 아래에 주황 밑줄 */
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 0 0 18px; border-bottom: 2px solid var(--orange);
+    }
+    .flyer-top { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+    .stamp { order: -1; font-size: 12px; font-weight: 600; color: var(--forest); background: var(--mint-soft); border-radius: 999px; padding: 2px 10px; }
+    .sample-badge { font-size: 12px; color: var(--muted); }
+    .photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 10px; order: -2; margin-bottom: 10px; }
+    .photo-empty { display: none; }
+    .flyer-type { margin: 0; font-size: 19px; font-weight: 600; color: var(--forest); }
+    .flyer-type span { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 15px; }
+    .price { margin: 2px 0; font-size: 18px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .nowrap { white-space: nowrap; }
+    .facts { display: flex; gap: 12px; margin: 0; font-size: 13px; color: var(--muted); }
+    .facts dt { display: inline; }
+    .facts dd { display: inline; margin: 0 0 0 4px; color: var(--ink); }
+    .desc { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+    .flyer-no { margin: auto 0 0; padding-top: 8px; font-size: 12px; color: var(--muted); }
+
+    /* ===== 진행 순서: 주황→민트로 번지는 구역 ===== */
+    #steps {
+      background: linear-gradient(165deg, #f2875a 0%, #f4a271 45%, #b9e8d4 85%, #7be3d3 100%);
+      text-align: center;
+    }
+    #steps h2 { color: var(--forest); }
+    .steps-sub { margin: 0 0 36px; color: var(--forest); }
+    .step-list {
+      list-style: none; margin: 0; padding: 0; text-align: left;
+      display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .step-list li { background: var(--paper); border-radius: 14px; padding: 24px; }
+    .step-tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--forest); background: var(--mint); border-radius: 4px; padding: 2px 8px; }
+    .step-list h3 { margin: 12px 0 8px; font-size: 19px; font-weight: 600; color: var(--forest); padding-bottom: 10px; border-bottom: 1px solid var(--forest); }
+    .step-list p { margin: 0; font-size: 15px; color: var(--ink); }
+
+    /* ===== 사무소 소개 ===== */
+    #about { text-align: center; }
+    #about .placeholder { max-width: 36em; margin: 16px auto 0; }
+    .greeting { max-width: 36em; margin: 20px auto 0; padding: 36px 24px; background: var(--paper); border-radius: 14px; }
+    .greeting-main { margin: 0 0 10px; font-family: var(--title); font-weight: 700; font-size: clamp(36px, 7vw, 56px); line-height: 1.15; color: var(--forest); }
+    .greeting-sub { margin: 0; font-size: 18px; color: var(--ink); }
+
+    /* ===== 오시는 길 ===== */
+    /* ===== 우리 동네 아파트 시세 ===== */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    #sise { background: var(--paper); border-top: 1px solid var(--line); }
+    .sise-sub { margin: -10px 0 20px; color: var(--muted); }
+    .sise-tools { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .sise-tools .filter-row { margin: 0; }
+    .sise-tools .filter-row:last-child { margin-bottom: 0; }
+    .sise-search input {
+      font: inherit; font-size: 15px; min-height: 40px; width: 220px; padding: 0 16px;
+      border: 1px solid var(--forest); border-radius: 999px; background: #fff; color: var(--ink);
+    }
+    .sise-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .sise-table th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); padding: 0 12px 10px; border-bottom: 2px solid var(--forest); }
+    .sise-table td { padding: 14px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .sise-table th:first-child, .sise-table td:first-child { padding-left: 0; }
+    .sise-table th.num, .sise-table td.num { text-align: right; }
+    .sise-apt { font-weight: 600; color: var(--forest); }
+    .sise-meta { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
+    .sise-price { display: block; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .sise-when { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .sise-none { color: #b5b8a8; }
+    /* 최근 거래 소식 */
+    .news { margin: 0 0 44px; }
+    .news-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 14px; }
+    .news-head h3, .sise-h3 { margin: 0; font-size: 21px; font-weight: 600; color: var(--forest); }
+    .sise-h3 { margin-bottom: 14px; }
+    .news-head p { margin: 0; font-size: 14px; color: var(--muted); }
+    .news-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .news-card {
+      all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 2px; width: 100%; height: 100%;
+      background: var(--cream); border-radius: 14px; padding: 16px 18px; border: 1px solid transparent;
+    }
+    .news-card:hover { border-color: var(--forest); }
+    .news-card:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+    .news-date { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .news-apt { font-size: 17px; font-weight: 600; color: var(--forest); }
+    .news-meta { font-size: 13px; color: var(--muted); }
+    .news-price { margin-top: 6px; font-size: 19px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .news-badge { align-self: flex-start; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--forest); background: var(--mint); border-radius: 999px; padding: 2px 10px; }
+    .news-go { margin-top: auto; padding-top: 8px; font-size: 12px; font-weight: 600; color: var(--forest-2); }
+    /* 단지 줄: 누르면 그래프가 펼쳐짐 */
+    .sise-row { cursor: pointer; }
+    .sise-row:hover td, .sise-row.is-open td { background: var(--mint-soft); }
+    .sise-open { all: unset; cursor: pointer; display: block; }
+    .sise-open:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+    .sise-hint { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--forest-2); }
+    .sise-detail td { padding: 18px 0 26px; background: var(--paper); }
+    .sise-sizes { margin-bottom: 12px; }
+    .sise-chart-title { margin: 4px 0 8px; font-size: 15px; font-weight: 600; color: var(--forest); }
+    .sise-chart { position: relative; }
+    .sise-chart svg { display: block; max-width: 100%; overflow: visible; }
+    .sise-chart .g { stroke: var(--line); stroke-width: 1; }
+    .sise-chart .base { stroke: var(--muted); stroke-width: 1; }
+    .sise-chart .ax { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+    .sise-chart .dot { fill: #9fc9bd; stroke: var(--paper); stroke-width: 1.5; }
+    .sise-chart .dot.on { fill: var(--orange); r: 7; }
+    .sise-chart .avg { fill: none; stroke: var(--forest); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .sise-chart .avg-end, .sise-chart .avg-mark { fill: var(--forest); stroke: var(--paper); stroke-width: 2; }
+    .sise-chart .cross { stroke: var(--forest); stroke-width: 1; stroke-dasharray: 3 3; }
+    .sise-chart .hit { fill: transparent; cursor: crosshair; }
+    .sise-chart-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 16px; margin: 4px 0 10px; }
+    .sise-chart-head .sise-chart-title { margin: 0; }
+    .sise-map {
+      display: inline-block; margin-top: 6px; padding: 5px 12px; border: 1px solid var(--forest); border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: var(--forest); text-decoration: none; background: transparent;
+    }
+    .sise-map::after { content: " ↗"; }
+    .sise-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sise-map:hover { background: var(--mint-soft); }
+    .sise-map:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+    .sise-avg { margin: 0; text-align: right; }
+    .sise-avg-label { display: block; font-size: 13px; color: var(--muted); }
+    .sise-avg strong { font-size: 26px; color: var(--forest); font-variant-numeric: tabular-nums; }
+    .sise-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+    .sise-legend .lg-line::before { content: ""; display: inline-block; width: 18px; height: 3px; border-radius: 2px; background: var(--forest); vertical-align: middle; margin-right: 6px; }
+    .sise-legend .lg-dot::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #9fc9bd; vertical-align: middle; margin-right: 6px; }
+    .sise-legend .lg-tip { flex-basis: 100%; }
+    .sise-tip {
+      position: absolute; pointer-events: none; white-space: nowrap; z-index: 2;
+      background: var(--forest); color: var(--cream); border-radius: 8px; padding: 6px 10px; font-size: 13px;
+    }
+    .sise-tip strong { display: block; font-size: 15px; }
+    .sise-tabs { display: flex; gap: 4px; margin: 4px 0 14px; border-bottom: 1px solid var(--line); }
+    .sise-tab {
+      font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background: none; border: 0;
+      color: var(--muted); padding: 10px 14px; border-bottom: 3px solid transparent; margin-bottom: -1px;
+    }
+    .sise-tab[aria-selected="true"] { color: var(--forest); border-bottom-color: var(--forest); }
+    .sise-tab:focus-visible { outline: 3px solid var(--mint); outline-offset: -3px; }
+    /* "최근 실거래가" 탭: 형광펜으로 그은 듯한 강조 */
+    .sise-hl {
+      color: var(--forest); padding: 2px 6px; border-radius: 3px;
+      background: linear-gradient(transparent 35%, #c6f36b 35%, #c6f36b 100%);
+    }
+    .sise-list { font-size: 15px; max-height: 420px; overflow-y: auto; }
+    .sise-list table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .sise-list th, .sise-list td { padding: 10px 12px 10px 0; text-align: left; border-bottom: 1px solid var(--line); background: none; }
+    .sise-list th { position: sticky; top: 0; background: var(--paper); color: var(--muted); font-size: 13px; font-weight: 600; }
+    .sise-list td:nth-child(2) { font-weight: 700; }
+    .sise-list th:nth-child(2), .sise-list td:nth-child(2) { text-align: right; padding-right: 24px; }
+    .sise-more {
+      display: block; margin: 20px auto 0; font: inherit; font-size: 15px; cursor: pointer;
+      min-height: 44px; padding: 0 28px; border-radius: 999px; border: 1px solid var(--forest); background: transparent; color: var(--forest);
+    }
+    .sise-more:hover { background: var(--mint-soft); }
+    /* 숨김 표시(hidden)가 위 display 설정에 덮이지 않게 */
+    [hidden] { display: none !important; }
+    .sise-note { margin: 20px 0 0; font-size: 13px; color: var(--muted); }
+    @media (max-width: 700px) {
+      .sise-search, .sise-search input { width: 100%; }
+      .sise-table > thead { display: none; }
+      .sise-table, .sise-table > tbody, .sise-table > tbody > tr, .sise-table > tbody > tr > td { display: block; }
+      .sise-table > tbody > tr.sise-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+      .sise-row:hover td, .sise-row.is-open td { background: none; }
+      .sise-row.is-open { background: var(--mint-soft); }
+      .sise-table > tbody > tr > td { padding: 0; border: 0; }
+      .sise-table > tbody > tr.sise-row > td:first-child { grid-column: 1 / -1; margin-bottom: 6px; }
+      .sise-table td.num { text-align: left; }
+      .sise-table td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--muted); }
+      .sise-table td.sise-cnt { display: none; }
+      .sise-table > tbody > tr.sise-detail > td { padding: 14px 0 22px; border-bottom: 1px solid var(--line); }
+      .sise-sizes .filter-btn { font-size: 13px; padding: 0 12px; }
+    }
+
+    #location { background: var(--paper); }
+    .info-list { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; margin: 16px 0 24px; }
+    .info-list dt { font-weight: 600; color: var(--forest); }
+    .info-list dd { margin: 0; }
+    .map-box { background: var(--cream); border-radius: 14px; padding: 22px; }
+    .map-temp { display: inline-block; margin: 0 0 12px; font-size: 12px; font-weight: 600; color: var(--forest); background: var(--mint); border-radius: 4px; padding: 2px 8px; }
+    .map-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .map-btn { background: var(--forest); color: var(--cream); }
+    .map-btn:hover { background: var(--forest-2); }
+    .map-note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+    /* ===== 하단 ===== */
+    footer { background: var(--forest); color: #c9d3c4; padding: 40px 0 48px; font-size: 13px; }
+    footer .info-list { margin: 0; gap: 4px 18px; }
+    footer .info-list dt { color: var(--cream); }
+    footer .pending { color: #9fae99; }
+    .copy { margin: 18px 0 0; color: #9fae99; }
+
+    /* ===== 화면 아래 떠 있는 연락 버튼 ===== */
+    body { padding-bottom: 84px; }
+    .contact-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      display: flex; gap: 8px; align-items: center;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: var(--forest);
+    }
+    .contact-bar > * { flex: 1; }
+    .bar-label { display: none; }
+    .bar-sms { border: 1px solid rgba(246,244,230,0.6); color: var(--cream); }
+    .bar-pending { text-align: center; color: #b9c4b5; font-size: 15px; }
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .contact-bar { left: auto; right: 24px; bottom: 24px; width: 360px; border-radius: 999px; padding: 8px; }
+    }
+
+    @media (max-width: 380px) {
+      header .wrap { gap: 2px 6px; flex-wrap: wrap; justify-content: center; }
+      nav { gap: 0; }
+      nav a { padding: 6px 6px; font-size: 13px; white-space: nowrap; }
+      .logo { font-size: 18px; white-space: nowrap; }
+      .sise-tab { white-space: nowrap; padding-left: 8px; padding-right: 8px; font-size: 14px; }
+      .sise-hl { padding: 2px 4px; }
+      /* 좁은 휴대폰: 시세표 가격 3칸이 화면 밖으로 나가지 않게 줄바꿈 허용 */
+      .sise-table > tbody > tr.sise-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; }
+      .sise-price { white-space: normal; font-size: 15px; line-height: 1.3; }
+      .sise-when { white-space: normal; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 메뉴 -->
+  <header>
+    <div class="wrap">
+      <a href="#hero" class="logo" data-site="name"></a>
+      <nav aria-label="주요 메뉴">
+        <a href="#listings">매물</a>
+        <a href="#sise">시세</a>
+        <a href="#about">소개</a>
+        <a href="#location">오시는 길</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 첫 화면 -->
+    <section id="hero">
+      <canvas id="hero-ball" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <p class="hero-area" data-site="area"></p>
+        <h1 data-site="name"></h1>
+        <p class="hero-copy">우리 동네 집, 가까운 곳에서 꼼꼼하게 찾아드립니다.</p>
+        <div id="hero-call"></div>
+      </div>
+    </section>
+
+    <!-- 첫 화면 아래 한 줄 안내 (숫자·평점 같은 근거 없는 내용은 넣지 않음) -->
+    <div class="trust">
+      <ul class="wrap trust-list">
+        <li><strong>대구 수성구</strong><span>우리 동네 매물</span></li>
+        <li><strong>아파트·빌라·원룸·상가</strong><span>종류별로 골라 보기</span></li>
+        <li><strong>매매·전세·월세</strong><span>거래 방식별 안내</span></li>
+        <li><strong>전화·문자 상담</strong><span>궁금한 매물 바로 문의</span></li>
+      </ul>
+    </div>
+
+    <!-- 2. 매물 목록 (3단계에서 채움) -->
+    <section id="listings">
+      <div class="wrap">
+        <div class="listing-head">
+          <h2>추천 매물</h2>
+          <p class="listing-count" id="listing-count" aria-live="polite"></p>
+        </div>
+        <div id="filters">
+          <div class="filter-row" role="group" aria-label="거래 방식" data-filter="deal"></div>
+          <div class="filter-row" role="group" aria-label="매물 종류" data-filter="type"></div>
+        </div>
+        <div id="listing-grid">
+          <p class="placeholder">매물 준비 중</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 우리 동네 아파트 시세 (data/sise.js 자료로 채움) -->
+    <section id="sise">
+      <div class="wrap">
+        <div class="listing-head">
+          <h2>우리 동네 아파트 시세</h2>
+          <p class="listing-count" id="sise-count" aria-live="polite"></p>
+        </div>
+        <p class="sise-sub">대구 수성구 아파트의 면적별 가장 최근 매매 실거래가입니다.</p>
+
+        <!-- 최근 거래 소식 -->
+        <div class="news" id="news" hidden>
+          <div class="news-head">
+            <h3>최근 거래 소식</h3>
+            <p id="news-sub"></p>
+          </div>
+          <ol class="news-list" id="news-list"></ol>
+        </div>
+
+        <h3 class="sise-h3">단지별 시세</h3>
+        <div class="sise-tools">
+          <div class="filter-row" role="group" aria-label="동네" id="sise-dongs"></div>
+          <label class="sise-search">
+            <span class="sr-only">단지 이름 찾기</span>
+            <input type="search" id="sise-q" placeholder="단지 이름 찾기" autocomplete="off">
+          </label>
+        </div>
+        <div id="sise-body">
+          <p class="placeholder">시세 자료 준비 중</p>
+        </div>
+        <button type="button" class="sise-more" id="sise-more" hidden>더 보기</button>
+        <p class="sise-note" id="sise-note"></p>
+      </div>
+    </section>
+
+    <!-- 상담 진행 순서 -->
+    <section id="steps">
+      <div class="wrap">
+        <h2>집 구하기, 이렇게 진행돼요</h2>
+        <p class="steps-sub">처음 문의부터 계약까지</p>
+        <ol class="step-list">
+          <li>
+            <span class="step-tag">1단계</span>
+            <h3>매물 둘러보기</h3>
+            <p>홈페이지에서 거래 방식과 종류로 원하는 매물을 골라 보세요.</p>
+          </li>
+          <li>
+            <span class="step-tag">2단계</span>
+            <h3>전화나 문자로 문의</h3>
+            <p>매물번호를 알려 주시면 더 빠르게 안내해 드립니다.</p>
+          </li>
+          <li>
+            <span class="step-tag">3단계</span>
+            <h3>방문 상담과 현장 안내</h3>
+            <p>시간을 맞춰 매물을 함께 보고, 계약까지 도와드립니다.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. 사무소 소개 -->
+    <section id="about">
+      <div class="wrap">
+        <h2>사무소 소개</h2>
+        <div class="greeting">
+          <p class="greeting-main">사람을 남깁니다</p>
+          <p class="greeting-sub">내 집이다 생각하고 중개하겠습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 오시는 길 -->
+    <section id="location">
+      <div class="wrap">
+        <h2>오시는 길</h2>
+        <dl class="info-list">
+          <dt>주소</dt><dd data-site="address"></dd>
+          <dt>영업시간</dt><dd data-site="hours"></dd>
+          <dt>전화</dt><dd data-site="phone"></dd>
+        </dl>
+        <div class="map-box">
+          <p class="map-temp" id="map-temp">임시 위치 (상세 주소 확정 전)</p>
+          <div class="map-links" id="map-links"></div>
+          <p class="map-note">누르면 지도 앱이나 지도 사이트가 새 창으로 열립니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. 하단 법정 표시 정보 -->
+  <footer>
+    <div class="wrap">
+      <dl class="info-list">
+        <dt>중개사무소 명칭</dt><dd data-site="name"></dd>
+        <dt>소재지</dt><dd data-site="address"></dd>
+        <dt>연락처</dt><dd data-site="phone"></dd>
+        <dt>등록번호</dt><dd data-site="regNo"></dd>
+        <dt>대표자</dt><dd data-site="owner"></dd>
+      </dl>
+      <p class="copy">© <span data-site="name"></span></p>
+    </div>
+  </footer>
+
+  <!-- 화면 아래 고정 연락 바 (내용은 아래 스크립트가 채움) -->
+  <div class="contact-bar" id="contact-bar" role="region" aria-label="바로 연락하기"></div>
+
+  <!-- 시세 자료 (같은 폴더의 파일. 도구\홈페이지자료_만들기.py 로 만듦) -->
+  <script src="data/sise_수성구.js"></script>
+  <script>
+    // ===== 사무소 정보: 여기만 고치면 페이지 전체에 반영됩니다 =====
+    // 아직 정해지지 않은 값은 null 로 두면 "준비 중"으로 표시됩니다.
+    const SITE = {
+      name: "샤몽이공인중개사사무소",
+      area: "대구 수성구",
+      address: null,   // 예: "대구광역시 수성구 ○○로 00, 1층"
+      phone: null,     // 예: "053-000-0000"
+      regNo: null,     // 중개사무소 등록번호
+      owner: null,     // 대표 공인중개사 이름
+      hours: null,     // 예: "평일 09:00~19:00, 토 10:00~17:00"
+
+      // 지도 버튼이 검색할 말. 상세 주소가 정해지면 address 를 채우면 그 주소로 검색합니다.
+      mapQueryTemp: "대구광역시수성구청",   // 임시 위치 (카카오맵 검색어, 실제 주소 정해지면 바꿈)
+      mapIsTemp: true                    // 실제 주소 확정 후 false 로
+    };
+
+    // data-site="항목이름" 이 붙은 곳에 SITE 값을 채움 (글자 그대로 넣음)
+    document.querySelectorAll("[data-site]").forEach(function (el) {
+      const value = SITE[el.dataset.site];
+      el.textContent = value ? value : "준비 중";
+      if (!value) el.classList.add("pending");
+    });
+
+    // ===== 매물 목록: 여기에 매물을 넣고 빼면 됩니다 =====
+    // ⚠ 아래 15개는 모양 확인용 "예시"입니다 (가격·면적 모두 지어낸 값).
+    //    공개 전에 반드시 실제 매물로 바꾸거나 지우세요. (허위 매물 광고 금지)
+    // 금액 단위: 만원.  매매·전세는 price, 월세는 deposit(보증금) + monthly(월세)
+    // deal: "매매" | "전세" | "월세"      type: "아파트" | "빌라" | "원룸" | "상가"
+    // photo: 사진 파일 이름 (예: "photos/1.jpg"), 없으면 null
+    const LISTINGS = []; // 실제 매물이 들어오면 여기에 추가
+
+    // 만원 단위 숫자를 "3억 2,000만원" 처럼 바꿈
+    function formatMan(n) {
+      n = Number(n);
+      if (!isFinite(n) || n < 0) return "가격 문의";
+      const eok = Math.floor(n / 10000), man = n % 10000;
+      if (eok && man) return eok + "억 " + man.toLocaleString("ko-KR") + "만원";
+      if (eok) return eok + "억원";
+      return man.toLocaleString("ko-KR") + "만원";
+    }
+    function priceText(item) {
+      if (item.deal === "월세") return "보증금 " + formatMan(item.deposit) + " / 월 " + formatMan(item.monthly);
+      return formatMan(item.price);
+    }
+
+    // 태그를 만들고 글자를 '글자 그대로' 넣는 도우미 (코드로 실행되지 않음)
+    function el(tag, className, text) {
+      const e = document.createElement(tag);
+      if (className) e.className = className;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+
+    function buildCard(item) {
+      const card = el("article", "flyer");
+      card.setAttribute("aria-label", item.dong + " " + item.type + " " + item.deal);
+
+      const top = el("div", "flyer-top");
+      top.appendChild(item.sample ? el("span", "sample-badge", "예시 매물") : el("span"));
+      const stamp = el("span", "stamp", item.deal);
+      stamp.dataset.deal = item.deal;          // 거래 방식별 색 구분용
+      top.appendChild(stamp);
+      card.appendChild(top);
+
+      // 사진은 같은 폴더 안의 파일만 허용 (외부 주소 "https://..." 나 "//..." 는 막음)
+      const localPhoto = typeof item.photo === "string" && item.photo &&
+                         !/^[a-z][a-z0-9+.-]*:|^\/\//i.test(item.photo);
+      if (localPhoto) {
+        const img = el("img", "photo");
+        img.src = item.photo;
+        img.alt = item.dong + " " + item.type + " 사진";
+        img.loading = "lazy";
+        card.appendChild(img);
+      } else {
+        card.appendChild(el("div", "photo photo-empty", "사진 준비 중"));
+      }
+
+      const type = el("p", "flyer-type", item.type);
+      type.appendChild(el("span", null, item.dong));
+      card.appendChild(type);
+
+      const price = el("p", "price");
+      if (item.deal === "월세") {        // "보증금 …" 과 "월 …" 이 중간에서 잘리지 않게
+        price.append(el("span", "nowrap", "보증금 " + formatMan(item.deposit)), " ",
+                     el("span", "nowrap", "/ 월 " + formatMan(item.monthly)));
+      } else {
+        price.textContent = priceText(item);
+      }
+      card.appendChild(price);
+
+      const facts = el("dl", "facts");
+      const f1 = el("div"); f1.append(el("dt", null, "전용"), el("dd", null, item.area_m2 + "㎡"));
+      const f2 = el("div"); f2.append(el("dt", null, "층"),   el("dd", null, item.floor));
+      facts.append(f1, f2);
+      card.appendChild(facts);
+
+      if (item.desc) card.appendChild(el("p", "desc", item.desc));
+      card.appendChild(el("p", "flyer-no", "매물번호 " + item.id));
+      return card;
+    }
+
+    // 조건에 맞는 매물만 그림. "전체"면 거르지 않음
+    function renderListings(deal, type) {
+      const grid = document.getElementById("listing-grid");
+      const list = LISTINGS.filter(function (it) {
+        return (deal === "전체" || it.deal === deal) && (type === "전체" || it.type === type);
+      });
+      grid.replaceChildren();
+      if (LISTINGS.length === 0) {
+        document.getElementById("filters").hidden = true;
+        grid.appendChild(el("p", "placeholder",
+          "매물 준비 중입니다. 곧 실제 매물로 찾아뵙겠습니다."));
+        document.getElementById("listing-count").textContent = "";
+        return;
+      }
+      if (list.length === 0) {
+        grid.appendChild(el("p", "placeholder",
+          "조건에 맞는 매물이 없습니다. 다른 조건을 골라 보시거나 전화로 원하시는 매물을 말씀해 주세요."));
+      } else {
+        list.forEach(function (it) { grid.appendChild(buildCard(it)); });
+      }
+      document.getElementById("listing-count").textContent = "매물 " + list.length + "건";
+    }
+
+    // 필터 버튼 만들기
+    (function () {
+      const state = { deal: "전체", type: "전체" };
+      const options = {
+        deal: ["전체", "매매", "전세", "월세"],
+        type: ["전체", "아파트", "빌라", "원룸", "상가"]
+      };
+      document.querySelectorAll("[data-filter]").forEach(function (row) {
+        const key = row.dataset.filter;
+        options[key].forEach(function (label) {
+          const b = el("button", "filter-btn", label);
+          b.type = "button";
+          b.setAttribute("aria-pressed", label === "전체" ? "true" : "false");
+          b.addEventListener("click", function () {
+            state[key] = label;
+            row.querySelectorAll("button").forEach(function (x) {
+              x.setAttribute("aria-pressed", x === b ? "true" : "false");
+            });
+            renderListings(state.deal, state.type);
+          });
+          row.appendChild(b);
+        });
+      });
+      renderListings(state.deal, state.type);
+    })();
+
+    // ===== 연락 버튼 (첫 화면 + 화면 아래 고정 바) =====
+    // 전화번호가 없거나 형식이 이상하면 아무 번호로도 걸리지 않고 "준비 중"으로 표시
+    // ===== 우리 동네 아파트 시세 =====
+    (function () {
+      const D = window.SISE;
+      const body = document.getElementById("sise-body");
+      if (!D || !Array.isArray(D.apts) || !D.apts.length) return;   // 자료가 없으면 "준비 중" 그대로
+
+      const STEP = 15;
+      const SIZES = [["s", "전용 60㎡ 이하"], ["m", "전용 60~85㎡"], ["l", "전용 85㎡ 초과"]];
+      let dong = "전체", q = "", shown = STEP;
+      const countEl = document.getElementById("sise-count");
+      const moreBtn = document.getElementById("sise-more");
+
+      function shortDate(s) { return String(s).slice(2, 7).replace("-", "."); }   // 2026-11-25 → 26.11
+
+      function cell(v, label) {
+        const td = el("td", "num");
+        td.dataset.label = label;
+        if (!v) { td.appendChild(el("span", "sise-none", "–")); return td; }
+        td.appendChild(el("span", "sise-price", formatMan(v[0])));
+        td.appendChild(el("span", "sise-when", shortDate(v[1]) + " · " + v[2] + "㎡ · " + v[3] + "층"));
+        return td;
+      }
+
+      function render() {
+        const key = q.trim().replace(/\s/g, "").toLowerCase();
+        const list = D.apts.filter(function (a) {
+          return (dong === "전체" || a.d === dong) &&
+                 (!key || a.n.replace(/\s/g, "").toLowerCase().indexOf(key) !== -1);
+        });
+        countEl.textContent = "단지 " + list.length + "곳";
+        body.textContent = "";
+        if (!list.length) { body.appendChild(el("p", "placeholder", "찾는 단지가 없습니다. 이름을 다르게 입력해 보세요.")); moreBtn.hidden = true; return; }
+
+        const table = el("table", "sise-table");
+        const head = el("thead"), hr = el("tr");
+        hr.appendChild(el("th", null, "단지"));
+        SIZES.forEach(function (s) { const th = el("th", "num", s[1]); hr.appendChild(th); });
+        hr.appendChild(el("th", "num", "최근 1년 거래"));
+        head.appendChild(hr); table.appendChild(head);
+
+        const tb = el("tbody");
+        list.slice(0, shown).forEach(function (a) {
+          const isOpen = a === openApt;
+          const tr = el("tr", "sise-row" + (isOpen ? " is-open" : ""));
+          const name = el("td");
+          const btn = el("button", "sise-open");
+          btn.type = "button";
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          btn.appendChild(el("span", "sise-apt", a.n));
+          btn.appendChild(el("span", "sise-meta", a.d + (a.y ? " · " + a.y + "년 준공" : "")));
+          btn.appendChild(el("span", "sise-hint", isOpen ? "그래프 닫기 ▲" : "면적별 거래 그래프 ▼"));
+          name.appendChild(btn);
+          tr.appendChild(name);
+          SIZES.forEach(function (s) { tr.appendChild(cell(a[s[0]], s[1])); });
+          tr.appendChild(el("td", "num sise-cnt", a.c + "건"));
+          tr.addEventListener("click", function () {
+            if (openApt === a) { openApt = null; } else { openApt = a; openSize = null; }
+            render();
+            if (openApt) { const r = body.querySelector(".sise-row.is-open"); if (r) r.scrollIntoView({ block: "nearest" }); }
+          });
+          tb.appendChild(tr);
+          if (isOpen) tb.appendChild(detailRow(a));
+        });
+        table.appendChild(tb);
+        body.appendChild(table);
+        moreBtn.hidden = list.length <= shown;
+      }
+
+      // ----- 단지를 누르면 펼쳐지는 면적별 거래 그래프 -----
+      let openApt = null, openSize = null, openView = "chart";
+      const SVGNS = "http://www.w3.org/2000/svg";
+      function svg(tag, attrs) {
+        const e = document.createElementNS(SVGNS, tag);
+        Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+        return e;
+      }
+      function toDate(n) { const s = String(n); return new Date(2000 + +s.slice(0, 2), +s.slice(2, 4) - 1, +s.slice(4, 6)); }
+      function dateText(n) { const s = String(n); return "20" + s.slice(0, 2) + "." + s.slice(2, 4) + "." + s.slice(4, 6); }
+      function eokText(man) { const v = man / 10000; return (Math.round(v * 100) / 100).toString() + "억"; }
+
+      function detailRow(a) {
+        const tr = el("tr", "sise-detail");
+        const td = el("td"); td.colSpan = 5;
+        tr.appendChild(td);
+        tr.addEventListener("click", function (e) { e.stopPropagation(); });
+
+        // 면적(반올림한 전용면적)별로 묶기, 거래 많은 면적부터
+        const groups = {};
+        a.t.forEach(function (d) { const k = Math.round(d[1]); (groups[k] = groups[k] || []).push(d); });
+        const keys = Object.keys(groups).sort(function (x, y) { return groups[y].length - groups[x].length || x - y; });
+        if (!openSize || !groups[openSize]) openSize = keys[0];
+
+        const tabs = el("div", "filter-row sise-sizes");
+        tabs.setAttribute("role", "group");
+        tabs.setAttribute("aria-label", a.n + " 전용면적");
+        keys.slice().sort(function (x, y) { return x - y; }).forEach(function (k) {
+          const b = el("button", "filter-btn", "전용 " + k + "㎡ · " + groups[k].length + "건");
+          b.type = "button";
+          b.setAttribute("aria-pressed", k === openSize ? "true" : "false");
+          b.addEventListener("click", function () { openSize = k; render(); });
+          tabs.appendChild(b);
+        });
+        td.appendChild(tabs);
+
+        const deals = groups[openSize].slice().sort(function (x, y) { return x[0] - y[0]; });
+        // 맨 위 요약: 가장 최근 거래가 있는 달의 평균
+        const months = monthAvg(deals);
+        const last = months[months.length - 1];
+        const head = el("div", "sise-chart-head");
+        const titleBox = el("div", "sise-title-box");
+        titleBox.appendChild(el("p", "sise-chart-title", a.n + " 전용 " + openSize + "㎡ 매매 실거래 (" + deals.length + "건)"));
+        // 지도 버튼: 홈페이지 안에 지도를 넣지 않고, 카카오맵 새 창에서 단지를 검색해 보여 줌
+        const mapA = el("a", "sise-map", "카카오맵에서 위치 보기");
+        mapA.href = "https://map.kakao.com/?q=" + encodeURIComponent("대구 수성구 " + a.n);
+        mapA.target = "_blank";
+        mapA.rel = "noopener noreferrer";
+        // 네이버부동산 매물 버튼: 숫자를 긁어 오지 않고, 네이버부동산 단지 검색을 새 창으로 엶
+        // (이름이 한 단지에만 맞으면 네이버부동산이 그 단지 매물 화면으로 바로 보여 줌)
+        const nvA = el("a", "sise-map", "네이버부동산 매물 보기");
+        nvA.href = "https://fin.land.naver.com/search?q=" + encodeURIComponent(a.n);
+        nvA.target = "_blank";
+        nvA.rel = "noopener noreferrer";
+        const links = el("div", "sise-links");
+        links.appendChild(mapA);
+        links.appendChild(nvA);
+        titleBox.appendChild(links);
+        head.appendChild(titleBox);
+        const big = el("p", "sise-avg");
+        big.appendChild(el("span", "sise-avg-label", "최근 3개월(" + rangeText(last.ym) + ") 평균 · " + last.n + "건"));
+        big.appendChild(el("strong", null, formatMan(last.avg)));
+        head.appendChild(big);
+        td.appendChild(head);
+
+        // 탭: 가격 그래프 / 최근 실거래가
+        const bar = el("div", "sise-tabs");
+        bar.setAttribute("role", "tablist");
+        [["chart", "가격 그래프"], ["list", "최근 실거래가 (" + deals.length + "건)"]].forEach(function (v) {
+          const b = el("button", "sise-tab");
+          if (v[0] === "list") b.appendChild(el("span", "sise-hl", v[1]));   // 형광펜 강조
+          else b.textContent = v[1];
+          b.type = "button";
+          b.setAttribute("role", "tab");
+          b.setAttribute("aria-selected", openView === v[0] ? "true" : "false");
+          b.addEventListener("click", function () { openView = v[0]; render(); });
+          bar.appendChild(b);
+        });
+        td.appendChild(bar);
+
+        if (openView === "chart") {
+          const box = el("div", "sise-chart");
+          td.appendChild(box);
+          drawChart(box, deals, months, a.n + " 전용 " + openSize + "㎡ 매매 실거래 그래프");
+          const legend = el("p", "sise-legend");
+          legend.appendChild(el("span", "lg-line", "최근 3개월 평균"));
+          legend.appendChild(el("span", "lg-dot", "거래 한 건"));
+          legend.appendChild(el("span", "lg-tip", "그래프 위에 마우스를 올리면(휴대폰은 누르면) 그 달까지 3개월 평균이, 점 바로 위에서는 그 거래가 보입니다."));
+          td.appendChild(legend);
+          return tr;
+        }
+
+        // 최근 실거래가 목록 (최신순)
+        const det = el("div", "sise-list");
+        const t = el("table");
+        const h = el("tr");
+        ["계약일", "거래금액", "층", "전용면적"].forEach(function (x) { h.appendChild(el("th", null, x)); });
+        t.appendChild(h);
+        deals.slice().reverse().forEach(function (d) {
+          const r = el("tr");
+          r.appendChild(el("td", null, dateText(d[0])));
+          r.appendChild(el("td", null, formatMan(d[2])));
+          r.appendChild(el("td", null, d[3] + "층"));
+          r.appendChild(el("td", null, d[1] + "㎡"));
+          t.appendChild(r);
+        });
+        det.appendChild(t);
+        td.appendChild(det);
+        return tr;
+      }
+
+      // 3개월 평균: 각 달마다 "그 달 포함 최근 3개월" 거래의 평균 (선이 덜 들쭉날쭉하도록)
+      // 반환: [{ym: 2611, avg, n(3개월 거래 수), lo, hi}] 오래된 달부터, 3개월 안에 거래가 있는 달만
+      function monthIndex(ym) { return Math.floor(ym / 100) * 12 + (ym % 100) - 1; }      // 2611 → 달 번호
+      function indexYm(i) { return Math.floor(i / 12) * 100 + (i % 12) + 1; }
+      function monthAvg(deals) {
+        const g = {};
+        deals.forEach(function (d) { const k = monthIndex(Math.floor(d[0] / 100)); (g[k] = g[k] || []).push(d[2]); });
+        const ks = Object.keys(g).map(Number);
+        const first = Math.min.apply(null, ks), lastI = Math.max.apply(null, ks);
+        const out = [];
+        for (let i = first; i <= lastI; i++) {
+          const v = [].concat(g[i] || [], g[i - 1] || [], g[i - 2] || []);
+          if (!v.length) continue;
+          const sum = v.reduce(function (p, c) { return p + c; }, 0);
+          out.push({ ym: indexYm(i), avg: Math.round(sum / v.length / 10) * 10, n: v.length,
+                     lo: Math.min.apply(null, v), hi: Math.max.apply(null, v) });
+        }
+        return out;
+      }
+      function ymBack(ym, k) { return indexYm(monthIndex(ym) - k); }
+      // 3개월 기간 글자: 2026.09~11, 해가 바뀌면 2025.12~2026.02
+      function rangeText(ym) { const a = ymText(ymBack(ym, 2)), b = ymText(ym); return a + "~" + (a.slice(0, 4) === b.slice(0, 4) ? b.slice(5) : b); }
+      function ymText(ym) { const s = String(ym); return "20" + s.slice(0, 2) + "." + s.slice(2, 4); }
+      function ymMid(ym) { const s = String(ym); return new Date(2000 + +s.slice(0, 2), +s.slice(2, 4) - 1, 15).getTime(); }
+
+      function drawChart(box, deals, months, label) {
+        const W = Math.max(280, box.clientWidth || body.clientWidth || 600), H = 260;
+        const m = { l: 52, r: 14, t: 14, b: 30 };
+        // 가로축 시작: 자료 시작 달과 이 면적 첫 거래 달 중 늦은 쪽 (새 단지는 빈 앞부분을 자름)
+        const first = toDate(Math.min.apply(null, deals.map(function (d) { return d[0]; })));
+        const x0 = Math.max(new Date(+D.period.slice(0, 4), +D.period.slice(4, 6) - 1, 1).getTime(),
+                            new Date(first.getFullYear(), first.getMonth(), 1).getTime());
+        const x1 = new Date(D.latest).getTime() + 86400000 * 10;
+        const prices = deals.map(function (d) { return d[2]; });
+        let lo = Math.min.apply(null, prices), hi = Math.max.apply(null, prices);
+        const span = Math.max(hi - lo, 2000);
+        const step = [500, 1000, 2000, 2500, 5000, 10000, 20000].find(function (s) { return span / s <= 5; }) || 50000;
+        lo = Math.floor((lo - step * 0.3) / step) * step; hi = Math.ceil((hi + step * 0.3) / step) * step;
+        if (lo < 0) lo = 0;
+        const X = function (t) { return m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r); };
+        const Y = function (v) { return H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b); };
+
+        const s = svg("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": label });
+        // 가로 눈금선과 가격
+        for (let v = lo; v <= hi + 1; v += step) {
+          s.appendChild(svg("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: "g" }));
+          const tx = svg("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end", class: "ax" });
+          tx.textContent = eokText(v); s.appendChild(tx);
+        }
+        // 아래 날짜: 기간이 길면 6개월, 1년 반 미만이면 3개월, 반년 미만이면 매달
+        const spanMo = (x1 - x0) / (86400000 * 30.4);
+        const every = spanMo >= 18 ? 6 : spanMo >= 6 ? 3 : 1;
+        for (let t0 = new Date(x0); t0.getTime() <= x1; t0 = new Date(t0.getFullYear(), t0.getMonth() + 1, 1)) {
+          if (t0.getMonth() % every) continue;
+          const t = t0.getTime();
+          const tx = svg("text", { x: X(t), y: H - 8, "text-anchor": "middle", class: "ax" });
+          tx.textContent = String(t0.getFullYear()).slice(2) + "." + String(t0.getMonth() + 1).padStart(2, "0");
+          s.appendChild(tx);
+        }
+        s.appendChild(svg("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: "base" }));
+
+        // 개별 거래 점 (옅게)
+        const dots = svg("g", {});
+        const pts = deals.map(function (d) {
+          const p = { d: d, x: X(toDate(d[0]).getTime()), y: Y(d[2]) };
+          p.el = svg("circle", { cx: p.x, cy: p.y, r: 4, class: "dot" });
+          dots.appendChild(p.el);
+          return p;
+        });
+        s.appendChild(dots);
+
+        // 달별 평균 선 + 끝에 이름표
+        const mp = months.map(function (mo) { return { mo: mo, x: X(ymMid(mo.ym)), y: Y(mo.avg) }; });
+        s.appendChild(svg("path", { d: mp.map(function (p, i) { return (i ? "L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1); }).join(""), class: "avg" }));
+        const lastP = mp[mp.length - 1];
+        s.appendChild(svg("circle", { cx: lastP.x, cy: lastP.y, r: 5, class: "avg-end" }));
+
+        // 마우스 따라 움직이는 세로선과 강조 점
+        const cross = svg("line", { y1: m.t, y2: H - m.b, class: "cross" });
+        const mark = svg("circle", { r: 6, class: "avg-mark" });
+        cross.style.display = mark.style.display = "none";
+        s.appendChild(cross); s.appendChild(mark);
+        const pad = svg("rect", { x: m.l, y: 0, width: W - m.l - m.r, height: H - m.b, class: "hit" });
+        s.appendChild(pad);
+
+        const tip = el("div", "sise-tip"); tip.hidden = true;
+        let lit = null;
+        function hide() {
+          tip.hidden = true; cross.style.display = mark.style.display = "none";
+          if (lit) { lit.el.classList.remove("on"); lit = null; }
+        }
+        function place(px, py) {
+          tip.hidden = false;
+          const tw = tip.offsetWidth, th = tip.offsetHeight;
+          tip.style.left = Math.min(Math.max(px - tw / 2, 0), W - tw) + "px";
+          tip.style.top = Math.max(py - th - 14, -th + 10) + "px";
+        }
+        function move(e) {
+          const r = s.getBoundingClientRect();
+          const px = (e.clientX - r.left) * (W / r.width), py = (e.clientY - r.top) * (H / r.height);
+          if (lit) { lit.el.classList.remove("on"); lit = null; }
+          // 점 바로 위면 그 거래 한 건
+          let near = null, best = 100;
+          pts.forEach(function (p) { const dd = (p.x - px) * (p.x - px) + (p.y - py) * (p.y - py); if (dd < best) { best = dd; near = p; } });
+          tip.textContent = "";
+          if (near) {
+            lit = near; near.el.classList.add("on");
+            cross.style.display = mark.style.display = "none";
+            tip.appendChild(el("strong", null, formatMan(near.d[2])));
+            tip.appendChild(el("span", null, dateText(near.d[0]) + " · " + near.d[3] + "층 · " + near.d[1] + "㎡"));
+            place(near.x, near.y);
+            return;
+          }
+          // 아니면 가장 가까운 달의 평균
+          let mo = mp[0];
+          mp.forEach(function (p) { if (Math.abs(p.x - px) < Math.abs(mo.x - px)) mo = p; });
+          cross.setAttribute("x1", mo.x); cross.setAttribute("x2", mo.x);
+          mark.setAttribute("cx", mo.x); mark.setAttribute("cy", mo.y);
+          cross.style.display = mark.style.display = "";
+          tip.appendChild(el("strong", null, ymText(mo.mo.ym) + " · 3개월 평균 " + formatMan(mo.mo.avg)));
+          tip.appendChild(el("span", null, rangeText(mo.mo.ym) + " 거래 " + mo.mo.n + "건" +
+            (mo.mo.n > 1 ? " · " + formatMan(mo.mo.lo) + " ~ " + formatMan(mo.mo.hi) : "")));
+          // 세로선 옆(오른쪽, 공간 없으면 왼쪽)에 붙여서 제목을 가리지 않게
+          tip.hidden = false;
+          const tw = tip.offsetWidth;
+          tip.style.left = (mo.x + 12 + tw > W ? mo.x - 12 - tw : mo.x + 12) + "px";
+          tip.style.top = m.t + "px";
+        }
+        pad.addEventListener("pointermove", move);
+        pad.addEventListener("pointerdown", move);
+        pad.addEventListener("pointerleave", hide);
+        box.appendChild(s);
+        box.appendChild(tip);
+      }
+
+      let rz = 0;
+      window.addEventListener("resize", function () {
+        if (!openApt) return;
+        clearTimeout(rz); rz = setTimeout(render, 200);
+      });
+
+      // 동네 버튼 (거래 많은 동네 순)
+      const counts = {};
+      D.apts.forEach(function (a) { counts[a.d] = (counts[a.d] || 0) + a.c; });
+      const dongs = ["전체"].concat(Object.keys(counts).sort(function (x, y) { return counts[y] - counts[x]; }));
+      const row = document.getElementById("sise-dongs");
+      dongs.forEach(function (d) {
+        const b = el("button", "filter-btn", d);
+        b.type = "button";
+        b.setAttribute("aria-pressed", d === dong ? "true" : "false");
+        b.addEventListener("click", function () {
+          dong = d; shown = STEP;
+          row.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          render();
+        });
+        row.appendChild(b);
+      });
+      document.getElementById("sise-q").addEventListener("input", function (e) { q = e.target.value; shown = STEP; render(); });
+      moreBtn.addEventListener("click", function () { shown += STEP; render(); });
+
+      // ----- 최근 거래 소식: 수성구 전체에서 가장 최근 거래 8건 -----
+      (function () {
+        const all = [];
+        D.apts.forEach(function (a) { a.t.forEach(function (d) { all.push({ a: a, d: d }); }); });
+        all.sort(function (x, y) { return y.d[0] - x.d[0] || y.d[2] - x.d[2]; });
+        if (!all.length) return;
+
+        // 같은 단지·같은 면적에서 그 전 거래(3건 이상)보다 모두 비싸면 "최근 3년 중 최고가"
+        function isHigh(it) {
+          const k = Math.round(it.d[1]);
+          const before = it.a.t.filter(function (d) { return Math.round(d[1]) === k && d[0] < it.d[0]; });
+          return before.length >= 3 && it.d[2] > Math.max.apply(null, before.map(function (d) { return d[2]; }));
+        }
+
+        const latest = toDate(all[0].d[0]).getTime();
+        const recent = all.filter(function (it) { return latest - toDate(it.d[0]).getTime() <= 30 * 86400000; }).length;
+        document.getElementById("news-sub").textContent =
+          "최근 30일 수성구 아파트 매매 " + recent + "건 (마지막 거래 " + dateText(all[0].d[0]) + ")";
+
+        const ol = document.getElementById("news-list");
+        all.slice(0, 8).forEach(function (it) {
+          const li = el("li");
+          const b = el("button", "news-card");
+          b.type = "button";
+          b.appendChild(el("span", "news-date", dateText(it.d[0])));
+          b.appendChild(el("span", "news-apt", it.a.n));
+          b.appendChild(el("span", "news-meta", it.a.d + " · 전용 " + it.d[1] + "㎡ · " + it.d[3] + "층"));
+          b.appendChild(el("span", "news-price", formatMan(it.d[2])));
+          if (isHigh(it)) b.appendChild(el("span", "news-badge", "최근 3년 중 최고가"));
+          b.appendChild(el("span", "news-go", "이 단지 가격 흐름 보기 →"));
+          b.addEventListener("click", function () { openFromNews(it); });
+          li.appendChild(b);
+          ol.appendChild(li);
+        });
+        document.getElementById("news").hidden = false;
+      })();
+
+      // 소식을 누르면: 그 단지만 찾아서 해당 면적 그래프를 펼침
+      function openFromNews(it) {
+        dong = "전체";
+        document.querySelectorAll("#sise-dongs button").forEach(function (x) { x.setAttribute("aria-pressed", x.textContent === "전체" ? "true" : "false"); });
+        q = it.a.n;
+        document.getElementById("sise-q").value = it.a.n;
+        shown = STEP;
+        openApt = it.a;
+        openSize = String(Math.round(it.d[1]));
+        openView = "chart"; // 카드 문구가 "가격 흐름 보기"이므로 항상 그래프로 연다
+        render();
+        const r = body.querySelector(".sise-row.is-open");
+        if (r) r.scrollIntoView({ block: "start" });
+      }
+
+      document.getElementById("sise-note").textContent =
+        "출처: " + D.src + " · 계약일 " + D.period.slice(0, 4) + "." + D.period.slice(4, 6) + "~" +
+        D.latest.replace(/-/g, ".") + " · " + D.got.replace(/-/g, ".") + " 기준. " +
+        "계약 취소 거래는 뺐습니다. 법적 효력이 없는 참고 자료이며, 신고가 늦게 들어오는 거래가 있어 최근 한두 달은 빠진 거래가 있을 수 있습니다.";
+      render();
+    })();
+
+    function cleanPhone(phone) {
+      if (typeof phone !== "string") return null;
+      if (!/^[0-9+\-\s()]+$/.test(phone)) return null;      // 숫자·+·-·괄호·공백만 허용
+      const digits = phone.replace(/[^0-9+]/g, "");
+      const count = digits.replace(/\+/g, "").length;
+      return (count >= 8 && count <= 13) ? digits : null;
+    }
+
+    function renderContact(phone) {
+      const dial = cleanPhone(phone);
+      const hero = document.getElementById("hero-call");
+      const bar = document.getElementById("contact-bar");
+      hero.replaceChildren();
+      bar.replaceChildren();
+
+      // 첫 화면 보조 버튼: 매물 보기 (항상 표시)
+      const browse = el("a", "pill-ghost", "매물 보기");
+      browse.href = "#listings";
+
+      if (dial) {
+        const call = el("a", "call-btn", phone + " 전화 상담");
+        call.href = "tel:" + dial;
+        hero.append(call, browse);
+
+        const barCall = el("a", "bar-call", "전화하기");
+        barCall.href = "tel:" + dial;
+        barCall.setAttribute("aria-label", phone + " 로 전화하기");
+        const barSms = el("a", "bar-sms", "문자하기");
+        barSms.href = "sms:" + dial;
+        barSms.setAttribute("aria-label", phone + " 로 문자 보내기");
+        bar.append(el("p", "bar-label", SITE.name + " 상담 " + phone), barCall, barSms);
+      } else {
+        hero.append(el("span", "call-btn is-pending", "전화번호 준비 중"), browse);
+        bar.appendChild(el("span", "bar-pending", "연락처 준비 중"));
+      }
+    }
+    renderContact(SITE.phone);
+
+    // ===== 지도 버튼 (외부 지도를 페이지에 불러오지 않고, 누를 때만 이동) =====
+    (function () {
+      const q = SITE.address || SITE.mapQueryTemp;
+      const links = [
+        { label: "카카오맵에서 위치 보기", url: "https://map.kakao.com/?q=" + encodeURIComponent(q) },
+        { label: "네이버지도에서 보기",   url: "https://map.naver.com/p/search/" + encodeURIComponent(q) }
+      ];
+      const box = document.getElementById("map-links");
+      links.forEach(function (l) {
+        const a = document.createElement("a");
+        a.className = "map-btn";
+        a.href = l.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = l.label;
+        box.appendChild(a);
+      });
+      if (!SITE.mapIsTemp) document.getElementById("map-temp").hidden = true;
+    })();
+
+    // ===== 첫 화면 유리구슬: 지지직거리는 민트 테두리 + 안에서 떠오르는 빛 가루 =====
+    // React Bits "Crystalized Ball"의 느낌을 참고해 직접 새로 그린 코드 (외부 코드·설치 없음)
+    (function () {
+      const canvas = document.getElementById("hero-ball");
+      const hero = document.getElementById("hero");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const MINT = "123,227,211";
+      const DUST_COUNT = 240;
+      let W = 0, H = 0, R = 0, cx = 0, cy = 0, baseX = 0, baseY = 0;
+      let raf = 0, onScreen = true, last = 0;
+      // 마우스 위치 (구슬 중심 기준, 반지름 1 단위). tx/ty는 목표, x/y는 부드럽게 따라가는 값
+      const pointer = { tx: 0, ty: 0, x: 0, y: 0, on: 0, onTarget: 0, energy: 0, lastX: null, lastY: null };
+      const dust = [];
+
+      // 빛 가루 위치는 구슬 반지름 1 기준 좌표로 관리
+      function place(p, anywhere) {
+        const x = (Math.random() * 2 - 1) * 0.85;
+        const yMax = Math.sqrt(Math.max(0, 0.9 - x * x));
+        p.x = x;
+        p.y = anywhere ? (Math.random() * 2 - 1) * yMax : yMax;   // 처음엔 아무 데나, 이후엔 바닥에서
+        p.speed = 0.0010 + Math.random() * 0.0022;
+        p.size = 0.8 + Math.random() * 1.6;
+        p.alpha = 0.25 + Math.random() * 0.55;
+        p.phase = Math.random() * Math.PI * 2;
+      }
+      for (let i = 0; i < DUST_COUNT; i++) { const p = {}; place(p, true); dust.push(p); }
+
+      function resize() {
+        const rect = hero.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = rect.width; H = rect.height;
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // 휴대폰처럼 좁은 화면에선 구슬을 화면보다 크게 해서 테두리가 글자를 가로지르지 않게 함
+        R = Math.min(W < 600 ? W * 0.6 : W * 0.42, H * 0.46, 250);
+        baseX = W / 2; baseY = H / 2; cx = baseX; cy = baseY;
+      }
+
+      function rimPath(time, rough) {
+        const steps = 180;
+        const pAng = Math.atan2(pointer.y, pointer.x);
+        const pMag = Math.min(1.4, Math.hypot(pointer.x, pointer.y)) * pointer.on;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const a = (i / steps) * Math.PI * 2;
+          const wave = Math.sin(a * 9 + time * 0.004) * 0.006 + Math.sin(a * 23 - time * 0.007) * 0.004;
+          const facing = Math.max(0, Math.cos(a - pAng));
+          const bulge = Math.pow(facing, 6) * 0.06 * pMag;             // 마우스 쪽 테두리가 부풀어 오름
+          const crackle = (Math.random() - 0.5) * rough * (1 + facing * pMag * 1.5);
+          const r = R * (1 + wave + bulge + crackle);
+          const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      }
+
+      function draw(time, dt) {
+        ctx.clearRect(0, 0, W, H);
+        if (R < 20) return;
+        const step = Math.min(dt, 50) / 16;
+
+        // 마우스를 부드럽게 따라가기 + 구슬이 마우스 쪽으로 살짝 끌려감
+        if (step > 0) {
+          const k = 1 - Math.pow(0.88, step);
+          pointer.x += (pointer.tx - pointer.x) * k;
+          pointer.y += (pointer.ty - pointer.y) * k;
+          pointer.on += (pointer.onTarget - pointer.on) * k;
+          pointer.energy *= Math.pow(0.93, step);
+        }
+        cx = baseX + Math.max(-1, Math.min(1, pointer.x)) * R * 0.12 * pointer.on;
+        cy = baseY + Math.max(-1, Math.min(1, pointer.y)) * R * 0.12 * pointer.on;
+        const energy = Math.min(1, pointer.energy);
+
+        // 유리 느낌: 가장자리가 은은하게 밝은 원
+        const glass = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R);
+        glass.addColorStop(0, "rgba(" + MINT + ",0)");
+        glass.addColorStop(0.75, "rgba(" + MINT + ",0.04)");
+        glass.addColorStop(1, "rgba(" + MINT + ",0.14)");
+        ctx.fillStyle = glass;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+
+        // 빛 가루: 평소엔 아래에서 위로 떠오르고, 마우스가 있으면 그 주위로 소용돌이치며 모여듦
+        const mx = Math.max(-0.9, Math.min(0.9, pointer.x));
+        const my = Math.max(-0.9, Math.min(0.9, pointer.y));
+        for (const p of dust) {
+          if (step > 0) {
+            let vx = Math.sin(time * 0.001 + p.phase) * 0.0006;
+            let vy = -p.speed * (1 + energy * 2.5);
+            if (pointer.on > 0.01) {
+              const dx = mx - p.x, dy = my - p.y;
+              const d2 = dx * dx + dy * dy + 0.04;
+              const pull = 0.0016 / d2;                       // 가까울수록 세게 끌림
+              const swirl = (0.006 + energy * 0.01) / d2;     // 마우스 주위를 도는 힘
+              vx += (dx * pull - dy * swirl * 0.25) * pointer.on;
+              vy += (dy * pull + dx * swirl * 0.25) * pointer.on;
+            }
+            const sp = Math.hypot(vx, vy), maxSp = 0.02;
+            if (sp > maxSp) { vx *= maxSp / sp; vy *= maxSp / sp; }
+            p.x += vx * step; p.y += vy * step;
+            if (p.x * p.x + p.y * p.y > 0.92) place(p, false);
+          }
+          const flicker = 0.7 + 0.3 * Math.sin(time * 0.006 + p.phase * 3);
+          const depth = 0.55 + 0.45 * ((p.y + 1) / 2);          // 바닥 쪽이 더 밝게
+          const near = pointer.on * Math.exp(-((p.x - mx) ** 2 + (p.y - my) ** 2) * 10);  // 마우스 근처일수록 1에 가까움
+          const a = Math.min(1, p.alpha * flicker * depth * (1 + near * 1.8));
+          const s = p.size * (1 + near * 0.8);
+          ctx.fillStyle = near > 0.3 ? "rgba(214,255,247," + a.toFixed(3) + ")" : "rgba(" + MINT + "," + a.toFixed(3) + ")";
+          ctx.fillRect(cx + p.x * R, cy + p.y * R, s, s);
+        }
+
+        // 테두리: 넓은 빛 + 지지직거리는 가는 선 두 겹
+        ctx.save();
+        ctx.lineJoin = "round";
+        ctx.shadowColor = "rgba(" + MINT + ",0.9)";
+        ctx.shadowBlur = 18;
+        ctx.strokeStyle = "rgba(" + MINT + ",0.35)";
+        ctx.lineWidth = 6;
+        rimPath(time, 0.004); ctx.stroke();
+        ctx.shadowBlur = 6;
+        ctx.strokeStyle = "rgba(214,255,247,0.9)";
+        ctx.lineWidth = 1.3;
+        rimPath(time, step > 0 ? 0.018 * (1 + energy * 1.5) : 0.012); ctx.stroke();
+        ctx.strokeStyle = "rgba(" + MINT + ",0.6)";
+        ctx.lineWidth = 0.8;
+        rimPath(time + 500, step > 0 ? 0.03 * (1 + energy * 1.5) : 0.02); ctx.stroke();
+        ctx.restore();
+      }
+
+      function loop(time) {
+        const dt = last ? time - last : 16;
+        last = time;
+        draw(time, dt);
+        raf = requestAnimationFrame(loop);
+      }
+      function start() {
+        if (raf || reduce.matches || !onScreen || document.hidden) return;
+        last = 0;
+        raf = requestAnimationFrame(loop);
+      }
+      function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+      function refresh() {
+        resize();
+        stop();
+        if (reduce.matches) draw(0, 0);         // 움직임 줄이기: 멈춘 그림 한 장만
+        else start();
+      }
+
+      hero.addEventListener("pointermove", function (e) {
+        const rect = hero.getBoundingClientRect();
+        const px = e.clientX - rect.left, py = e.clientY - rect.top;
+        pointer.tx = Math.max(-1.5, Math.min(1.5, (px - baseX) / (R || 1)));
+        pointer.ty = Math.max(-1.5, Math.min(1.5, (py - baseY) / (R || 1)));
+        pointer.onTarget = 1;
+        if (pointer.lastX !== null) {                 // 빠르게 움직일수록 테두리·가루가 더 들썩임
+          pointer.energy = Math.min(1.5, pointer.energy + Math.hypot(px - pointer.lastX, py - pointer.lastY) / (R || 1) * 0.6);
+        }
+        pointer.lastX = px; pointer.lastY = py;
+      });
+      hero.addEventListener("pointerleave", function () {
+        pointer.tx = 0; pointer.ty = 0; pointer.onTarget = 0; pointer.lastX = null;
+      });
+      window.addEventListener("resize", refresh);
+      document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+      if (reduce.addEventListener) reduce.addEventListener("change", refresh);
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          onScreen = entries[0].isIntersecting;      // 첫 화면이 안 보이면 멈춰서 배터리 절약
+          if (onScreen) start(); else stop();
+        }).observe(hero);
+      }
+      refresh();
+    })();
+  </script>
+</body>
+</html>
